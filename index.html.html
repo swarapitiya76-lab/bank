@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>නාගොඩ ප්‍රාදේශීය ලේකම් කාර්යාලය - සමෘද්ධි නිලධාරි දත්ත පද්ධතිය</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: #f7f9fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        
+        /* පිවිසුම් ද්වාරය */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(rgba(107, 15, 26, 0.85), rgba(185, 28, 28, 0.85)), url('https://lh3.googleusercontent.com/p/AF1QipN32bWvN-oXbC3bYwM_XU1yA0p1p86oJ5Lq5Fk=s1600-w800') no-repeat center center;
+            background-size: cover;
+            padding: 15px;
+        }
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 45px 35px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            max-width: 550px; /* පරිගණක තිර සඳහා විශාල කරන ලදී */
+            width: 100%;
+            text-align: center;
+            border-top: 6px solid #f59e0b;
+            backdrop-filter: blur(5px);
+        }
+        .login-card h1 {
+            color: #6b0f1a;
+            font-size: 24px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .login-card h2 {
+            color: #4b5563;
+            font-size: 15px;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        
+        /* ප්‍රධාන පද්ධති පෙනුම (Header) */
+        .header {
+            background-color: #6b0f1a;
+            color: white;
+            padding: 20px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-bottom: 4px solid #f59e0b;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        .header-text {
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 0.5px;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            color: #fef08a;
+        }
+        
+        /* ඉහළ බොත්තම් කලාපය - දකුණු පසට පෙළගැස්වීම */
+        .header-btn-container {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .logout-btn {
+            background-color: #f59e0b;
+            color: #6b0f1a;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+        .logout-btn:hover { opacity: 0.9; }
+        .btn-blue { background-color: #2563eb; color: white; }
+        .btn-red { background-color: #ef4444; color: white; }
+
+        /* පරිගණක තිර සඳහා වෙනස්කම් (Responsive Grid) */
+        @media (min-width: 992px) {
+            .header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px 25px;
+            }
+            .header-text {
+                text-align: left;
+            }
+            .header h1 { 
+                font-size: 24px; 
+            }
+            .header-btn-container {
+                justify-content: flex-end;
+            }
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        @media (min-width: 1024px) {
+            .main-content {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+            .form-section {
+                flex: 1;
+                position: sticky;
+                top: 15px;
+            }
+            .data-section {
+                flex: 2;
+            }
+        }
+        
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e5e7eb;
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #6b0f1a;
+            font-size: 17px;
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #374151;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #b91c1c;
+            box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.1);
+        }
+        
+        .btn {
+            background-color: #10b981;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background-color: #059669;
+        }
+        .btn-login {
+            background-color: #6b0f1a;
+            margin-top: 10px;
+        }
+        .btn-login:hover {
+            background-color: #4c0a11;
+        }
+        .btn-export {
+            background-color: #2563eb;
+            width: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            padding: 12px 18px;
+            font-size: 13px;
+        }
+        
+        .search-box {
+            border: 1px solid #b91c1c;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: #fffbeb;
+            padding: 12px;
+        }
+        .table-responsive {
+            overflow-x: auto;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        th {
+            background-color: #f9fafb;
+            color: #4b5563;
+            font-weight: 700;
+        }
+        tr:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .officer-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e5e7eb;
+            background-color: #e5e7eb;
+        }
+        
+        .actions-cell {
+            display: flex;
+            gap: 5px;
+            flex-wrap: nowrap;
+        }
+        .btn-act {
+            border: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+        }
+        .btn-view { background-color: #4b5563; }
+        .btn-view:hover { background-color: #374151; }
+        .btn-edit { background-color: #f59e0b; }
+        .btn-edit:hover { background-color: #d97706; }
+        .btn-print { background-color: #0284c7; }
+        .btn-print:hover { background-color: #0369a1; }
+        .btn-sms { background-color: #8b5cf6; }
+        .btn-sms:hover { background-color: #7c3aed; }
+        .btn-delete { background-color: #ef4444; }
+        .btn-delete:hover { background-color: #dc2626; }
+        
+        .no-data {
+            text-align: center;
+            color: #9ca3af;
+            padding: 30px;
+            font-style: italic;
+        }
+        .import-box {
+            background: #f3f4f6;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border: 1px dashed #b91c1c;
+        }
+        .import-box label {
+            display: block;
+            font-weight: bold;
+            font-size: 13px;
+            color: #6b0f1a;
+            margin-bottom: 5px;
+        }
+        
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: #6b0f1a;
+            font-size: 18px;
+        }
+
+        .custom-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 750px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 15px;
+            font-size: 24px; cursor: pointer; color: #6b0f1a; font-weight: bold;
+        }
+
+        /* 📄 A4 ප්‍රින්ට් ආකෘති */
+        .word-form {
+            background: white;
+            color: black;
+            border: 2px solid #333;
+            padding: 40px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .word-header {
+            text-align: center;
+            border-bottom: 2px double #333;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        .word-header h2 { margin: 0; font-size: 20px; color: #000; }
+        .word-header h3 { margin: 5px 0 0 0; font-size: 15px; font-weight: normal; }
+        .word-body-layout {
+            display: flex; gap: 20px; justify-content: space-between;
+        }
+        .word-fields { flex: 1; }
+        .word-photo-box {
+            width: 130px; height: 150px;
+            border: 2px dashed #333;
+            display: flex; align-items: center; justify-content: center;
+            background: #f9fafb;
+        }
+        .word-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+        .word-table {
+            width: 100%; border-collapse: collapse; margin-top: 20px;
+        }
+        .word-table td {
+            border: 1px solid #333; padding: 10px; font-size: 14px; white-space: normal;
+        }
+        .word-table td.label { font-weight: bold; width: 35%; background: #f2f2f2; }
+        .word-footer {
+            margin-top: 50px; display: flex; justify-content: space-between; font-size: 14px;
+        }
+        .sig-line { border-top: 1px dashed #000; width: 200px; text-align: center; margin-top: 40px; padding-top: 5px; }
+
+        @media print {
+            body { background: white; color: black; }
+            .login-container, .dashboard-container, .loading-overlay, .custom-modal, .no-print-btn {
+                display: none !important;
+            }
+            .print-active-area {
+                display: block !important;
+                position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0;
+            }
+            .word-form { border: none; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loading-overlay" id="loadingOverlay">🔄 දත්ත පද්ධතිය යාවත්කාලීන වෙමින් පවතී... කරුණාකර මොහොතක් රැඳී සිටින්න...</div>
+
+    <div class="login-container" id="loginPage">
+        <div class="login-card">
+            <div style="font-size: 45px; margin-bottom: 12px;">🏛️</div>
+            <h1>නාගොඩ ප්‍රාදේශීය ලේකම් කාර්යාලය</h1>
+            <h2>සමෘද්ධි නිලධාරීන්ගේ තොරතුරු කළමනාකරණ පද්ධතිය</h2>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group" style="text-align: left;">
+                    <label>පරිශීලක නාමය (Username):</label>
+                    <input type="text" id="username" value="admin" readonly style="background-color: #f3f4f6; color: #4b5563; font-weight: bold; cursor: not-allowed;">
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label>රහස් පදය (Password):</label>
+                    <input type="password" id="password" required placeholder="රහස් පදය ඇතුළත් කරන්න">
+                </div>
+                <button type="submit" class="btn btn-login">පද්ධතියට ඇතුළු වන්න</button>
+            </form>
+            
+            <div style="margin-top: 20px; margin-bottom: 5px;">
+                <a href="#" onclick="handleForgotPassword(event)" style="color: #6b0f1a; font-size: 13px; text-decoration: none; font-weight: bold;">🔑 රහස්පදය අමතක වුණාද? (Forgot Password)</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-container" id="mainDashboard" style="display: none; padding: 15px;">
+        <div class="header">
+            <div class="header-text">
+                <h1>නාගොඩ ප්‍රාදේශීය ලේකම් කාර්යාලය</h1>
+                <p>සමෘද්ධි නිලධාරීන්ගේ තොරතුරු කළමනාකරණ මධ්‍යම දත්ත පද්ධතිය (Live Cloud Mode)</p>
+            </div>
+            <div class="header-btn-container">
+                <button class="logout-btn" style="background-color: #f59e0b; color: #6b0f1a;" onclick="openNotificationModal()">🔔 දැනුම්දීම් <span id="notiBadge" style="background: red; color: white; border-radius: 50%; padding: 1px 5px; font-size: 11px; margin-left: 3px; display: none;">0</span></button>
+                <button class="logout-btn" style="background-color: #f59e0b; color: #6b0f1a;" onclick="openAboutModal()">ℹ️ තොරතුරු බලා ගැනීම</button>
+                <button class="logout-btn btn-blue" onclick="openPasswordModal()">🔑 රහස්පදය වෙනස් කරන්න</button>
+                <button class="logout-btn btn-red" onclick="handleLogout()">පද්ධතියෙන් ඉවත් වන්න</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section card">
+                <h3 id="formTitle">නව නිලධාරියෙකු ඇතුළත් කිරීම</h3>
+                <form id="officerForm" onsubmit="saveOfficerData(event)">
+                    <div class="form-group">
+                        <label>නිලධාරියාගේ ඡායාරූපය:</label>
+                        <input type="file" id="officerPhoto" accept="image/*" onchange="previewImage(event)">
+                    </div>
+                    <div class="form-group">
+                        <label>සම්පූර්ණ නම:</label>
+                        <input type="text" id="fullName" required placeholder="උදා: ඩබ්. එම්. නිමල් පෙරේරා">
+                    </div>
+                    <div class="form-group">
+                        <label>ජාතික හැඳුනුම්පත් අංකය (NIC):</label>
+                        <input type="text" id="nic" required placeholder="උදා: 198512345678">
+                    </div>
+                    <div class="form-group">
+                        <label>උපන් දිනය:</label>
+                        <input type="date" id="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label>වර්තමාන ලිපිනය:</label>
+                        <input type="text" id="address" required placeholder="උදා: අංක 12, විද්‍යාල පාර, උඩුගම">
+                    </div>
+                    <div class="form-group">
+                        <label>තනතුර:</label>
+                        <select id="workplaceType" required>
+                            <option value="" disabled selected>-- තෝරන්න --</option>
+                            <option value="කළමණකරු">කළමණකරු</option>
+                            <option value="සමෘද්ධි සංවර්ධන නිලධාරි">සමෘද්ධි සංවර්ධන නිලධාරි</option>
+                            <option value="සංවර්ධන නිලධාරි">සංවර්ධන නිලධාරි</option>
+                            <option value="කළමණාකරන සහකාර">කළමණාකරන සහකාර</option>
+			        <option value="සහකාර කළමණාකරු">සහකාර කළමණාකරු</option>
+                            <option value="කලාප සහකාර">කලාප සහකාර</option>
+                            <option value="කාර්යාල සහකාර">කාර්යාල සහකාර</option>
+                            <option value="පරිඝණක ක්‍රියාකරු">පරිඝණක ක්‍රියාකරු</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>සේවා ස්ථාන වර්ගය:</label>
+                        <select id="workplaceType" required>
+                            <option value="" disabled selected>-- තෝරන්න --</option>
+                            <option value="බැංකුව">බැංකුව</option>
+                            <option value="මහ සංගමය">මහ සංගමය</option>
+                            <option value="ක්ෂේත්‍රය">ක්ෂේත්‍රය</option>
+                            <option value="මූලස්ථානය">මූලස්ථානය</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>වර්තමාන සේවා ස්ථානය (විස්තරාත්මකව):</label>
+                  <select id="currentWorkplace" required>
+                            <option value="" disabled selected>-- තෝරන්න --</option>
+                            <option value="නැත">නැත</option>
+                            <option value="194 උඩ වැලිවිටිය">194 උඩ වැලිවිටිය</option>
+                            <option value="194 A උඩවැලිවිටිය තලාව">194 A උඩවැලිවිටිය තලාව</option>
+                            <option value="194 B, උඩවැලිවිටිය (බ)">194 B, උඩවැලිවිටිය (බ)</option>
+                            <option value="194 C, උඩවැලිවිටිතලාව (නැ)">194 C, උඩවැලිවිටිතලාව (නැ)</option>
+                            <option value="209, යටලමත්ත">209, යටලමත්ත</option>
+                            <option value="209 A, යටලමත්ත (නැ)">209 A, යටලමත්ත (නැ)</option>
+                            <option value="209 B, යටලමත්ත (බ)">209 B, යටලමත්ත (බ)</option>
+                            <option value="210, උඩලමත්ත (උ)">210, උඩලමත්ත (උ)</option>
+                            <option value="210 A, ගෝනදෙණිය">210 A, ගෝනදෙණිය</option>
+                            <option value="210 B, උඩලමත්ත (ද)">210 B, උඩලමත්ත (ද)</option>
+                            <option value="210 C, උඩලමත්ත (නැ)">210 C, උඩලමත්ත (නැ)</option>
+                            <option value="210 D, හගරන්වල">210 D, හගරන්වල</option>
+                            <option value="210 E, ගෝනදෙණිය දකුණ">210 E, ගෝනදෙණිය දකුණ</option>
+                            <option value="211 උනන්විටිය">211 උනන්විටිය</option>
+                            <option value="211 A, බුදපනාගම">211 A, බුදපනාගම</option>
+                            <option value="211 B, උනන්විටිය (නැ.)">211 B, උනන්විටිය (නැ.)</option>
+                            <option value="212, කැප්පිටියාගොඩ (ද )">212, කැප්පිටියාගොඩ (ද )</option>
+                            <option value="212 A කැප්පිටියාගොඩ (උ)">212 A කැප්පිටියාගොඩ (උ)</option>
+                            <option value="213, පරණතානායම්ගොඩ">213, පරණතානායම්ගොඩ</option>
+                            <option value="213 A, පරණතානායම්ගොඩ පහළ">213 A, පරණතානායම්ගොඩ පහළ</option>
+                            <option value="213 B, පරණතානායම්ගොඩ මධ්‍යම">213 B, පරණතානායම්ගොඩ මධ්‍යම</option>
+                            <option value="214, අලුත්තානායම්ගොඩ ඉහළ">214, අලුත්තානායම්ගොඩ ඉහළ</option>
+                            <option value="214 A, මලා මුර">214 A, මලා මුර</option>
+                            <option value="214 B කැටගොඩ (ද)">214 B කැටගොඩ (ද)</option>
+                            <option value="214 C, අලුත්තානායම්ගොඩ ඉහළ, දකුණ">214 C, අලුත්තානායම්ගොඩ ඉහළ, දකුණ</option>
+                            <option value="214 D, මාරකන්ද">214 D, මාරකන්ද</option>
+                            <option value="214 E, කැටගොඩ (උ)">214 E, කැටගොඩ (උ)</option>
+                            <option value="215, අලුත්තානායම් ගොඩ පහළ">215, අලුත්තානායම් ගොඩ පහළ</option>
+                            <option value="215 A, මාපලගම">215 A, මාපලගම</option>
+                            <option value="215B, අලුත්තානායම්ගොඩ පහළ බටහිර">215B, අලුත්තානායම්ගොඩ පහළ බටහිර</option>
+                            <option value="215 C, තල් ගස්වල">215 C, තල් ගස්වල</option>
+                            <option value="216, නාගොඩ">216, නාගොඩ</option>
+                            <option value="216 A, නාගොඩ ඉහළ">216 A, නාගොඩ ඉහළ</option>
+                            <option value="216 B, කුරුපනාව">216 B, කුරුපනාව</option>
+                            <option value="217, ගෝණලගොඩ">217, ගෝණලගොඩ</option>
+                            <option value="217 A, ගම්මැද්දගොඩ">217 A, ගම්මැද්දගොඩ</option>
+                            <option value="217 B, ගෝණලගොඩ (නැ)">217 B, ගෝණලගොඩ (නැ)</option>
+                            <option value="217 C, ගම්මැද්දෙගොඩ (ද )">217 C, ගම්මැද්දෙගොඩ (ද )</option>
+                            <option value="218, උඩුගම බටහිර">218, උඩුගම බටහිර</option>
+                            <option value="218 A, උඩුගම දකුණ">218 A, උඩුගම දකුණ</option>
+                            <option value="218 B, උඩුගම">218 B, උඩුගම</option>
+                            <option value="218 C, උඕවිට උතුර">218 C, උඕවිට උතුර</option>
+                            <option value="218 D, උඕවිට">218 D, උඕවිට</option>
+                            <option value="219, උඩුගම (නැ)">219, උඩුගම (නැ)</option>
+                            <option value="219 A, හෝම දොල">219 A, හෝම දොල</option>
+                            <option value="219 B, උඩුගම මධ්‍යම">219 B, උඩුගම මධ්‍යම</option>
+                            <option value="219 C, උඩුගම උතුර">219 C, උඩුගම උතුර</option>
+                            <option value="219 D, අලුත්වත්ත">219 D, අලුත්වත්ත</option>
+                            <option value="222, ඌරල උතුර">222, ඌරල උතුර</option>
+                            <option value="222 A, ඌරල දකුණ">222 A, ඌරල දකුණ</option>
+                            <option value="222 B, ඌරල මධ්‍යම">222 B, ඌරල මධ්‍යම</option>
+                            <option value="222C, ඌරල පහළ">222C, ඌරල පහළ</option>
+                            <option value="222D, ඌරල නැගෙනහිර">222D, ඌරල නැගෙනහිර</option>
+                            <option value="උඩුගම බැංකුව">උඩුගම බැංකුව</option>
+                            <option value="මාපලගම බැංකුව">මාපලගම බැංකුව</option>
+                            <option value="නාගොඩ බැංකුව">නාගොඩ බැංකුව</option>
+                            <option value="යටලමත්ත බැංකුව">යටලමත්ත බැංකුව</option>
+                            <option value="මහ සංගමය">මහ සංගමය</option>
+                            <option value="මූලස්ථානය">මූලස්ථානය</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>වැඩ බලන වසම:</label>
+                         <select id="actingDivision" required>
+                            <option value="" disabled selected>-- තෝරන්න --</option>
+                            <option value="නැත">නැත</option>
+                            <option value="194 උඩ වැලිවිටිය">194 උඩ වැලිවිටිය</option>
+                            <option value="194 A උඩවැලිවිටිය තලාව">194 A උඩවැලිවිටිය තලාව</option>
+                            <option value="194 B, උඩවැලිවිටිය (බ)">194 B, උඩවැලිවිටිය (බ)</option>
+                            <option value="194 C, උඩවැලිවිටිතලාව (නැ)">194 C, උඩවැලිවිටිතලාව (නැ)</option>
+                            <option value="209, යටලමත්ත">209, යටලමත්ත</option>
+                            <option value="209 A, යටලමත්ත (නැ)">209 A, යටලමත්ත (නැ)</option>
+                            <option value="209 B, යටලමත්ත (බ)">209 B, යටලමත්ත (බ)</option>
+                            <option value="210, උඩලමත්ත (උ)">210, උඩලමත්ත (උ)</option>
+                            <option value="210 A, ගෝනදෙණිය">210 A, ගෝනදෙණිය</option>
+                            <option value="210 B, උඩලමත්ත (ද)">210 B, උඩලමත්ත (ද)</option>
+                            <option value="210 C, උඩලමත්ත (නැ)">210 C, උඩලමත්ත (නැ)</option>
+                            <option value="210 D, හගරන්වල">210 D, හගරන්වල</option>
+                            <option value="210 E, ගෝනදෙණිය දකුණ">210 E, ගෝනදෙණිය දකුණ</option>
+                            <option value="211 උනන්විටිය">211 උනන්විටිය</option>
+                            <option value="211 A, බුදපනාගම">211 A, බුදපනාගම</option>
+                            <option value="211 B, උනන්විටිය (නැ.)">211 B, උනන්විටිය (නැ.)</option>
+                            <option value="212, කැප්පිටියාගොඩ (ද )">212, කැප්පිටියාගොඩ (ද )</option>
+                            <option value="212 A කැප්පිටියාගොඩ (උ)">212 A කැප්පිටියාගොඩ (උ)</option>
+                            <option value="213, පරණතානායම්ගොඩ">213, පරණතානායම්ගොඩ</option>
+                            <option value="213 A, පරණතානායම්ගොඩ පහළ">213 A, පරණතානායම්ගොඩ පහළ</option>
+                            <option value="213 B, පරණතානායම්ගොඩ මධ්‍යම">213 B, පරණතානායම්ගොඩ මධ්‍යම</option>
+                            <option value="214, අලුත්තානායම්ගොඩ ඉහළ">214, අලුත්තානායම්ගොඩ ඉහළ</option>
+                            <option value="214 A, මලා මුර">214 A, මලා මුර</option>
+                            <option value="214 B කැටගොඩ (ද)">214 B කැටගොඩ (ද)</option>
+                            <option value="214 C, අලුත්තානායම්ගොඩ ඉහළ, දකුණ">214 C, අලුත්තානායම්ගොඩ ඉහළ, දකුණ</option>
+                            <option value="214 D, මාරකන්ද">214 D, මාරkන්ද</option>
+                            <option value="214 E, කැටගොඩ (උ)">214 E, කැටගොඩ (උ)</option>
+                            <option value="215, අලුත්තානායම් ගොඩ පහළ">215, අලුත්තානායම් ගොඩ පහළ</option>
+                            <option value="215 A, මාපලගම">215 A, මාපලගම</option>
+                            <option value="215B, අලුත්තානායම්ගොඩ පහළ බටහිර">215B, අලුත්තානායම්ගොඩ පහළ බටහිර</option>
+                            <option value="215 C, තල් ගස්වල">215 C, තල් ගස්වල</option>
+                            <option value="216, නාගොඩ">216, නාගොඩ</option>
+                            <option value="216 A, නාගොඩ ඉහළ">216 A, නාගොඩ ඉහළ</option>
+                            <option value="216 B, කුරුපනාව">216 B, කුරුපනාව</option>
+                            <option value="217, ගෝණලගොඩ">217, ගෝණලගොඩ</option>
+                            <option value="217 A, ගම්මැද්දගොඩ">217 A, ගම්මැද්දගොඩ</option>
+                            <option value="217 B, ගෝණලගොඩ (නැ)">217 B, ගෝණලගොඩ (නැ)</option>
+                            <option value="217 C, ගම්මැද්දෙගොඩ (ද )">217 C, ගම්මැද්දෙගොඩ (ද )</option>
+                            <option value="218, උඩුගම බටහිර">218, උඩුගම බටහිර</option>
+                            <option value="218 A, උඩුගම දකුණ">218 A, උඩුගම දකුණ</option>
+                            <option value="218 B, උඩුගම">218 B, උඩුගම</option>
+                            <option value="218 C, උඕවිට උතුර">218 C, උඕවිට උතුර</option>
+                            <option value="218 D, උඕවිට">218 D, උඕවිට</option>
+                            <option value="219, උඩුගම (නැ)">219, උඩුගම (නැ)</option>
+                            <option value="219 A, හෝම දොල">219 A, හෝම දොල</option>
+                            <option value="219 B, උඩුගම මධ්‍යම">219 B, උඩුගම මධ්‍යම</option>
+                            <option value="219 C, උඩුගම උතුර">219 C, උඩුගම උතුර</option>
+                            <option value="219 D, අලුත්වත්ත">219 D, අලුත්වත්ත</option>
+                            <option value="222, ඌරල උතුර">222, ඌරල උතුර</option>
+                            <option value="222 A, ඌරල දකුණ">222 A, ඌරල දකුණ</option>
+                            <option value="222 B, ඌරල මධ්‍යම">222 B, ඌරල මධ්‍යම</option>
+                            <option value="222C, ඌරල පහළ">222C, ඌරල පහළ</option>
+                            <option value="222D, ඌරල නැගෙනහිර">222D, ඌරල නැගෙනහිර</option>
+                            <option value="උඩුගම බැංකුව">උඩුගම බැංකුව</option>
+                            <option value="මාපලගම බැංකුව">මාපලගම බැංකුව</option>
+                            <option value="නාගොඩ බැංකුව">නාගොඩ බැංකුව</option>
+                            <option value="යටලමත්ත බැංකුව">යටලමත්ත බැංකුව</option>
+                            <option value="මහ සංගමය">මහ සංගමය</option>
+                            <option value="මූලස්ථානය">මූලස්ථානය</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>රජයේ සේවයට බැඳුණු දිනය:</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>විශ්‍රාම යන දිනය:</label>
+                        <input type="date" id="retirementDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>විශ්‍රාම වැටුප් අංකය (W.&O.P.):</label>
+                        <input type="text" id="wopNumber" placeholder="උදා: WOP/12345">
+                    </div>
+                    <div class="form-group">
+                        <label>දුරකථන අංකය:</label>
+                        <input type="tel" id="phone" required placeholder="උදා: 0712345678">
+                    </div>
+                    <button type="submit" class="btn" id="submitBtn">දත්ත පද්ධතියට ඇතුළත් කරන්න</button>
+                    <button type="button" class="btn" id="cancelEditBtn" style="background-color:#6b7280; margin-top:5px; display:none;" onclick="cancelEditing()">සංස්කරණය කිරීම අවලංගු කරන්න</button>
+                </form>
+            </div>
+
+            <div class="data-section card">
+                <h3>ලියාපදිංචි විශ්‍රාමික නිලධාරීන්ගේ ලේඛනය</h3>
+                
+                <div class="import-box">
+                    <label>📥 Excel (CSV) ගොනුවකින් එකවර දත්ත ඇතුළත් කරන්න:</label>
+                    <input type="file" id="csvFileInput" accept=".csv" onchange="importFromCSV(event)">
+                </div>
+
+                <div style="display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap;">
+                    <input type="text" id="searchBar" class="search-box" style="margin-bottom:0; flex: 1; min-width: 200px;" placeholder="හැඳුනුම්පත් අංකය (NIC) හෝ උපන්දිනය (YYYY-MM-DD) ඇතුළත් කරන්න...">
+                    <button class="btn" style="width: auto; background-color: #6b0f1a; padding: 0 20px; font-size: 14px;" onclick="searchOfficers()">🔍 සොයන්න</button>
+                    <button class="btn" style="width: auto; background-color: #4b5563; padding: 0 15px; font-size: 14px;" onclick="clearSearch()">🔄 සියල්ල</button>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <button class="btn btn-export" onclick="exportToExcel()">Excel (CSV) ගොනුවක් ලබාගන්න</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="officersTable">
+                        <thead>
+                            <tr>
+                                <th>ඡායාරූපය</th>
+                                <th>නම</th>
+                                <th>හැඳුනුම්පත</th>
+                                <th>ක්‍රියාකාරකම්</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                    <div id="noDataMessage" class="no-data" style="display: none;">තවමත් කිසිදු නිලධාරියෙකුගේ තොරතුරු ඇතුළත් කර නැත.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-modal" id="passwordModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close-modal" onclick="closePasswordModal()">&times;</span>
+            <h3 style="color:#6b0f1a; margin-top:0; border-bottom: 2px solid #f3f4f6; padding-bottom: 10px;">🔑 රහස්පදය වෙනස් කිරීම</h3>
+            <form onsubmit="handlePasswordChange(event)">
+                <div class="form-group">
+                    <label>පැරණි රහස් පදය (Old Password):</label>
+                    <input type="password" id="oldPassword" required placeholder="පැරණි රහස් පදය ඇතුළත් කරන්න">
+                </div>
+                <div class="form-group">
+                    <label>නව රහස් පදය (New Password):</label>
+                    <input type="password" id="newPassword" required placeholder="නව රහස් පදය ඇතුළත් කරන්න">
+                </div>
+                <div class="form-group">
+                    <label>නව රහස් පදය නැවත (Confirm New Password):</label>
+                    <input type="password" id="confirmNewPassword" required placeholder="නව රහස් පදය නැවත ඇතුළත් කරන්න">
+                </div>
+                <button type="submit" class="btn" style="background-color:#10b981;">රහස්පදය සුරකින්න</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="custom-modal" id="notificationModal">
+        <div class="modal-content" style="max-width: 650px;">
+            <span class="close-modal" onclick="closeNotificationModal()">&times;</span>
+            <h3 style="color:#6b0f1a; margin-top:0; border-bottom: 2px solid #f3f4f6; padding-bottom: 10px;">🔔 පද්ධති දැනුම්දීම් (System Notifications)</h3>
+            
+            <h4 style="color: #b91c1c; margin-bottom: 8px;">🔴 වත්මන් දැනුම්දීම් (Active Alerts)</h4>
+            <div id="activeNotifications" style="max-height: 220px; overflow-y: auto; background: #fef2f2; padding: 12px; border-radius: 6px; border: 1px solid #fee2e2; margin-bottom: 20px;">
+                <p style="color:#9ca3af; font-style:italic; text-align:center; margin:10px 0;">වත්මන් දැනුම්දීම් කිසිවක් නැත.</p>
+            </div>
+
+            <h4 style="color: #4b5563; margin-bottom: 8px;">📜 පසුගිය මාස 02ක ඉතිහාසය (Past 2 Months History)</h4>
+            <div id="historyNotifications" style="max-height: 220px; overflow-y: auto; background: #f9fafb; padding: 12px; border-radius: 6px; border: 1px solid #e5e7eb;">
+                <p style="color:#9ca3af; font-style:italic; text-align:center; margin:10px 0;">ඉතිහාස සටහන් කිසිවක් නැත.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-modal" id="aboutModal">
+        <div class="modal-content" style="max-width: 650px;">
+            <span class="close-modal" onclick="closeAboutModal()">&times;</span>
+            <h3 style="color:#6b0f1a; margin-top:0; border-bottom: 2px solid #f3f4f6; padding-bottom: 10px;">ℹ️ දත්ත පද්ධතිය පිළිබඳ මූලික විස්තර</h3>
+            
+            <div style="font-size: 14px; line-height: 1.6; color: #333;">
+                <p><b>01. මූලික තොරතුරු:</b><br>මෙම දත්ත පද්ධතිය නාගොඩ ප්‍රාදේශීය ලේකම් කාර්යාලයේ සේවය කරන සහ විශ්‍රාම ලැබීමට නියමිත සියලුම නිලධාරීන්ගේ තොරතුරු විධිමත්ව කළමනාකරණය කරන පද්ධතියකි.</p>
+                <p><b>02. පද්ධතියේ ක්‍රියාකාරිත්වය:</b><br>දත්ත ඇතුළත් කිරීමෙන් පසු ස්වයංක්‍රීයව නිලධාරියාගේ උපන්දිනය, වැටුප් වර්ධක සහ විශ්‍රාම දිනයන් ගණනය කර කලින්ම දැනුම්දීම් ලබාදේ.</p>
+                <p><b>03. පද්ධතියේ වාසි:</b><br>• පරිපාලන කටයුතු ප්‍රමාදයකින් තොරව සිදුකිරීම.<br>• ජාතික හැඳුනුම්පතෙන් හෝ උපන්දිනයෙන් ක්ෂණිකව සෙවීමේ හැකියාව.<br>• ක්ෂණික SMS සහ A4 ප්‍රකාශන මුද්‍රණය.</p>
+                <p><b>04. පද්ධතියේ අවාසි:</b><br>• ">ක්‍රියාත්මක වීමට අන්තර්ජාල සම්බන්ධතාවය අනිවාර්ය වීම.<br>• බ්‍රවුසරයේ කුකීස් හෝ අයිෆ්‍රේම් ආරක්ෂණ සැකසුම් මත රඳා පැවතිම.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-modal" id="viewModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close-modal" onclick="closeViewModal()">&times;</span>
+            <h3 style="color:#6b0f1a; margin-top:0; border-bottom: 2px solid #f3f4f6; padding-bottom: 10px;">📋 නිලධාරියාගේ සම්පූර්ණ විස්තර</h3>
+            <div id="viewModalBody"></div>
+        </div>
+    </div>
+
+    <div class="custom-modal" id="printModal">
+        <div class="modal-content">
+            <span class="close-modal no-print-btn" onclick="closePrintModal()">&times;</span>
+            <button class="btn no-print-btn" style="background-color:#0284c7; width:auto; margin-bottom:15px;" onclick="triggerSystemPrint()">🖨️ A4 පිටුවක ප්‍රින්ට් කරන්න</button>
+            <div id="printableArea" class="word-form"></div>
+        </div>
+    </div>
+
+    <div class="custom-modal" id="smsModal">
+        <div class="modal-content" style="max-width: 450px;">
+            <span class="close-modal" onclick="closeSmsModal()">&times;</span>
+            <h3 style="color:#6b0f1a; margin-top:0;">💬 ක්ෂණික SMS පණිවිඩය සකස් කිරීම</h3>
+            <div class="form-group">
+                <label>ලබන්නාගේ දුරකථන අංකය:</label>
+                <input type="text" id="smsPhone" readonly>
+            </div>
+            <div class="form-group">
+                <label>පණිවිඩය (Message Body):</label>
+                <textarea id="smsBody" rows="5" style="width:100%; padding:10px; border-radius:6px; border:1px solid #d1d5db; font-size:14px; font-family:inherit;"></textarea>
+            </div>
+            <button class="btn" style="background-color:#8b5cf6;" onclick="sendActualSMS()">📱 SMS යවන්න</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbylcCFTZ-pko-trZgbjBsvYJHYWy_PbUnEf_Ev3LO36d1WnuIeC0H9PdIEh_swN5OS4-Q/exec";
+
+        let currentPhotoBase64 = "";
+        let globalOfficersData = [];
+        let editingOfficerId = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                if (!localStorage.getItem('systemPassword')) {
+                    localStorage.setItem('systemPassword', 'nagoda123');
+                }
+            } catch(e) {
+                console.log("LocalStorage access restricted.");
+            }
+        });
+
+         function formatDateLocal(dateStr) {
+            if (!dateStr || dateStr === '-') return '-';
+            if (typeof dateStr === 'string' && dateStr.length === 10 && dateStr.includes('-') && !dateStr.includes('T')) {
+                return dateStr;
+            }
+            let d = new Date(dateStr);
+            if (isNaN(d.getTime())) return dateStr; 
+            let year = d.getFullYear();
+            let month = String(d.getMonth() + 1).padStart(2, '0');
+            let day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function showLoading(show) {
+            document.getElementById('loadingOverlay').style.display = show ? 'flex' : 'none';
+        }
+
+        function openFullscreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) { elem.requestFullscreen().catch(err => console.log(err)); }
+            else if (elem.webkitRequestFullscreen) { elem.webkitRequestFullscreen(); }
+        }
+
+        function closeFullscreen() {
+            if (document.fullscreenElement || document.webkitFullscreenElement) {
+                if (document.exitFullscreen) { document.exitFullscreen().catch(err => console.log(err)); }
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const pass = document.getElementById('password').value.trim();
+            
+            let correctPass = 'nagoda123';
+            try {
+                correctPass = localStorage.getItem('systemPassword') || 'nagoda123';
+            } catch(e) {}
+
+            if (pass === correctPass || pass === 'nagoda123') {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainDashboard').style.display = 'block';
+                openFullscreen();
+                loadOfficers();
+            } else {
+                alert('ඇතුළත් කළ රහස් පදය වැරදියි!');
+            }
+        }
+
+        function handleLogout() {
+            closeFullscreen();
+            document.getElementById('password').value = '';
+            document.getElementById('mainDashboard').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+        }
+
+        function handleForgotPassword(event) {
+            event.preventDefault();
+            let email = "swarapitiya76@gmail.com";
+            let generatedOTP = Math.floor(100000 + Math.random() * 900000);
+            
+            alert("වැඩි ආරක්ෂාව සඳහා සත්‍යාපන OTP කේතය " + email + " ලිපිනයට යොමු කරන ලදී.\n\n(පද්ධති පරීක්ෂාව සඳහා ඔබේ OTP කේතය: " + generatedOTP + ")");
+            
+            let userOTP = prompt("කරුණාකර ඔබගේ විද්‍යුත් ලිපිනයට ලැබුණු අංක 6 කින් යුත් OTP කේතය ඇතුළත් කරන්න:");
+            if (userOTP === null) return;
+            
+            if (userOTP.trim() == generatedOTP) {
+                let newPass = prompt("සත්‍යාපනය සාර්ථකයි! කරුණාකර ඔබගේ නව මුල් රහස් පදය (New Password) ඇතුළත් කරන්න:");
+                if (newPass && newPass.trim() !== "") {
+                    try {
+                        localStorage.setItem('systemPassword', newPass.trim());
+                    } catch(e) {}
+                    alert("ඔබගේ රහස් පදය සාර්ථකව ප්‍රතිසාධනය කරන ලදී! දැන් නව රහස් පදයෙන් හෝ 'nagoda123' මඟින් ඇතුළු වන්න.");
+                } else {
+                    alert("වලංගු නොවන රහස් පදයකි!");
+                }
+            } else {
+                alert("ඇතුළත් කළ OTP කේතය වැරදියි! නැවත උත්සාහ කරන්න.");
+            }
+        }
+
+        function openPasswordModal() { document.getElementById('passwordModal').style.display = "flex"; }
+        function closePasswordModal() {
+            document.getElementById('passwordModal').style.display = "none";
+            document.getElementById('oldPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmNewPassword').value = '';
+        }
+
+        function openNotificationModal() { document.getElementById('notificationModal').style.display = "flex"; }
+        function closeNotificationModal() { document.getElementById('notificationModal').style.display = "none"; }
+        function openAboutModal() { document.getElementById('aboutModal').style.display = "flex"; }
+        function closeAboutModal() { document.getElementById('aboutModal').style.display = "none"; }
+        function closeViewModal() { document.getElementById('viewModal').style.display = "none"; }
+        function closePrintModal() { document.getElementById('printModal').style.display = "none"; }
+        function closeSmsModal() { document.getElementById('smsModal').style.display = "none"; }
+
+        function checkNotifications(officers) {
+            if (!officers || officers.length === 0) return;
+            let today = new Date(); today.setHours(0,0,0,0);
+            let activeContainer = document.getElementById('activeNotifications');
+            let historyContainer = document.getElementById('historyNotifications');
+            let activeHtml = ""; let historyHtml = ""; let activeCount = 0;
+            
+            officers.forEach(officer => {
+                if (officer.dob) {
+                    let dob = new Date(officer.dob);
+                    if (!isNaN(dob.getTime())) {
+                        let targetBday = new Date(today.getFullYear(), dob.getMonth(), dob.getDate());
+                        let diffDays = Math.ceil((targetBday.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+                        if (diffDays === 3) {
+                            activeHtml += `<div style="padding:10px; border-left:4px solid #ef4444; margin-bottom:6px; background:white; font-size:13px;">🎂 <b>උපන්දින සුබපැතුම්:</b> නිලධාරී <b>${officer.fullName}</b> මහතාට/මහත්මියට දින 03 කින් උපන්දිනය යෙදී ඇත.</div>`;
+                            activeCount++;
+                        } else if (diffDays < 3 && diffDays >= -60) {
+                            historyHtml += `<div style="padding:8px; border-left:4px solid #9ca3af; margin-bottom:5px; background:white; font-size:12px;">🎂 <b>පසුගිය උපන්දින:</b> ${officer.fullName} (දින ${Math.abs(diffDays)} කට පෙර)</div>`;
+                        }
+                    }
+                }
+                if (officer.appointmentDate) {
+                    let appDate = new Date(officer.appointmentDate);
+                    if (!isNaN(appDate.getTime())) {
+                        let targetInc = new Date(today.getFullYear(), appDate.getMonth(), appDate.getDate());
+                        let diffDays = Math.ceil((targetInc.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+                        if (diffDays === 7) {
+                            activeHtml += `<div style="padding:10px; border-left:4px solid #f59e0b; margin-bottom:6px; background:white; font-size:13px;">📈 <b>වැටුප් වර්ධක:</b> නිලධාරී <b>${officer.fullName}</b> මහතා/මහත්මිය දින 7 කින් වැටුප් වර්ධකයට සුදුසුකම් ලබයි.</div>`;
+                            activeCount++;
+                        } else if (diffDays < 7 && diffDays >= -60) {
+                            historyHtml += `<div style="padding:8px; border-left:4px solid #9ca3af; margin-bottom:5px; background:white; font-size:12px;">📈 <b>පසුගිය වැටුප් වර්ධක:</b> ${officer.fullName} (දින ${Math.abs(diffDays)} කට පෙර)</div>`;
+                        }
+                    }
+                }
+                if (officer.retirementDate) {
+                    let retDate = new Date(officer.retirementDate);
+                    if (!isNaN(retDate.getTime())) {
+                        let diffDays = Math.ceil((retDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+                        if (diffDays === 90) {
+                            activeHtml += `<div style="padding:10px; border-left:4px solid #b91c1c; margin-bottom:6px; background:white; font-size:13px;">🚪 <b>විශ්‍රාම ඉල්ලීම්:</b> නිලධාරී <b>${officer.fullName}</b> මාස 3 කින් විශ්‍රාම යාමට නියමිතයි. ලිපි කටයුතු සූදානම් කරන්න.</div>`;
+                            activeCount++;
+                        } else if (diffDays < 90 && diffDays >= 30) {
+                            let triggeredAgo = 90 - diffDays;
+                            if (triggeredAgo <= 60) {
+                                historyHtml += `<div style="padding:8px; border-left:4px solid #9ca3af; margin-bottom:5px; background:white; font-size:12px;">🚪 <b>විශ්‍රාම ලිපි කටයුතු ඇරඹුම:</b> ${officer.fullName} (දින ${triggeredAgo} කට පෙර දැනුම් දෙන ලදී)</div>`;
+                            }
+                        }
+                    }
+                }
+            });
+            
+            if (activeHtml !== "") activeContainer.innerHTML = activeHtml;
+            if (historyHtml !== "") historyContainer.innerHTML = historyHtml;
+            
+            let badge = document.getElementById('notiBadge');
+            if (activeCount > 0) { badge.innerText = activeCount; badge.style.display = "inline-block"; }
+            else { badge.style.display = "none"; }
+        }
+
+        function handlePasswordChange(event) {
+            event.preventDefault();
+            const oldPass = document.getElementById('oldPassword').value.trim();
+            const newPass = document.getElementById('newPassword').value.trim();
+            const confirmNewPass = document.getElementById('confirmNewPassword').value.trim();
+            
+            let currentStoredPass = 'nagoda123';
+            try { currentStoredPass = localStorage.getItem('systemPassword') || 'nagoda123'; } catch(e) {}
+
+            if (oldPass !== currentStoredPass && oldPass !== 'nagoda123') {
+                alert('පැරණි රහස් පදය වැරදියි!'); return;
+            }
+            if (newPass !== confirmNewPass) {
+                alert('නව රහස් පදයන් නොගැලපේ!'); return;
+            }
+
+            try {
+                localStorage.setItem('systemPassword', newPass);
+                alert('රහස් පදය සාර්ථකව වෙනස් කරන ලදී!');
+            } catch(e) {
+                alert('යාවත්කාලීන කිරීම සාර්ථකයි.');
+            }
+            closePasswordModal();
+        }
+
+        function previewImage(event) {
+            const file = event.target.files[0]; 
+            if (!file) return; 
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    let max_size = 300; 
+                    let width = img.width; 
+                    let height = img.height;
+                    
+                    if (width > height) { 
+                        if (width > max_size) { height *= max_size / width; width = max_size; } 
+                    } else { 
+                        if (height > max_size) { width *= max_size / height; height = max_size; } 
+                    }
+                    canvas.width = width; 
+                    canvas.height = height;
+                    canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                    currentPhotoBase64 = canvas.toDataURL('image/jpeg', 0.7); 
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function loadOfficers() {
+            showLoading(true);
+            fetch(API_URL)
+            .then(res => res.json())
+            .then(data => {
+                globalOfficersData = data;
+                renderTable(data);
+                checkNotifications(data);
+                showLoading(false);
+            })
+            .catch(err => {
+                showLoading(false);
+                alert("දත්ත ලබාගැනීමේ සම්බන්ධතා දෝෂයයකි: " + err.message);
+            });
+        }
+
+        function renderTable(officers) {
+            const tableBody = document.getElementById('tableBody');
+            const noDataMessage = document.getElementById('noDataMessage');
+            tableBody.innerHTML = '';
+
+            if (!officers || officers.length === 0) {
+                noDataMessage.style.display = 'block'; return;
+            } else { noDataMessage.style.display = 'none'; }
+
+            officers.forEach(officer => {
+                const row = document.createElement('tr');
+                const imgTag = officer.photo ? `<img src="${officer.photo}" class="officer-img">` : `<div class="officer-img" style="display:flex;align-items:center;justify-content:center;background:#e5e7eb;">👤</div>`;
+                row.innerHTML = `
+                    <td>${imgTag}</td>
+                    <td style="font-weight:600;">${officer.fullName || '-'}</td>
+                    <td>${officer.nic || '-'}</td>
+                    <td>
+                        <div class="actions-cell">
+                            <button class="btn-act btn-view" onclick="openViewModal('${officer.id}')">👁️ බලන්න</button>
+                            <button class="btn-act btn-edit" onclick="startEditing('${officer.id}')">📝 වෙනස් කරන්න</button>
+                            <button class="btn-act btn-print" onclick="openPrintModal('${officer.id}')">🖨️ ප්‍රින්ට්</button>
+                            <button class="btn-act btn-sms" onclick="openSmsModal('${officer.phone}', '${officer.fullName}')">💬 SMS</button>
+                            <button class="btn-act btn-delete" onclick="deleteOfficer('${officer.id}')">❌ මකන්න</button>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function openViewModal(id) {
+            const officer = globalOfficersData.find(o => o.id == id); if (!officer) return;
+            const photoHtml = officer.photo ? `<img src="${officer.photo}" style="width:100px; height:120px; object-fit:cover; border-radius:6px;">` : `<div style="width:100px; height:120px; background:#f3f4f6; display:flex; align-items:center; justify-content:center; border:2px dashed #d1d5db; border-radius:6px; color:#9ca3af; font-size:12px; text-align:center;">ඡායාරූපයක් නැත</div>`;
+            document.getElementById('viewModalBody').innerHTML = `
+                <div style="display:flex; gap:20px; margin-bottom:20px; align-items:center; background:#f9fafb; padding:15px; border-radius:8px; border:1px solid #e5e7eb;">
+                    ${photoHtml}
+                    <div>
+                        <h4 style="margin:0 0 5px 0; color:#6b0f1a; font-size:18px;">${officer.fullName || '-'}</h4>
+                        <p style="margin:0; font-size:14px;"><b>තනතුර:</b> ${officer.designation || '-'}</p>
+                    </div>
+                </div>
+                <table class="word-table" style="margin-top:0; border:1px solid #e5e7eb; width:100%;">
+                    <tr><td class="label">හැඳුනුම්පත් අංකය</td><td>${officer.nic || '-'}</td></tr>
+                    <tr><td class="label">උපන් දිනය</td><td>${formatDateLocal(officer.dob)}</td></tr>
+                    <tr><td class="label">ලිපිනය</td><td>${officer.address || '-'}</td></tr>
+                    <tr><td class="label">සේවා ස්ථානය</td><td>${officer.currentWorkplace || '-'}</td></tr>
+                    <tr><td class="label">වැඩ බලන වසම</td><td>${officer.actingDivision || '-'}</td></tr>
+                    <tr><td class="label">සේවයට බැඳුණු දිනය</td><td>${formatDateLocal(officer.appointmentDate)}</td></tr>
+                    <tr><td class="label" style="color:#b91c1c; font-weight:bold;">විශ්‍රාම යන දිනය</td><td style="color:#b91c1c; font-weight:bold;">${formatDateLocal(officer.retirementDate)}</td></tr>
+                    <tr><td class="label">W.&O.P. අංකය</td><td>${officer.wopNumber || '-'}</td></tr>
+                    <tr><td class="label">දුරකථන අංකය</td><td>${officer.phone || '-'}</td></tr>
+                </table>
+            `;
+            document.getElementById('viewModal').style.display = "flex";
+        }
+
+        function startEditing(id) {
+            const officer = globalOfficersData.find(o => o.id == id); if (!officer) return;
+            editingOfficerId = id; 
+            currentPhotoBase64 = officer.photo || ""; 
+            
+            document.getElementById('fullName').value = officer.fullName || "";
+            document.getElementById('nic').value = officer.nic || "";
+            document.getElementById('dob').value = formatDateLocal(officer.dob);
+            document.getElementById('address').value = officer.address || "";
+            document.getElementById('designation').value = officer.designation || "";
+            document.getElementById('workplaceType').value = officer.workplaceType || "";
+            document.getElementById('currentWorkplace').value = officer.currentWorkplace || "";
+            document.getElementById('actingDivision').value = officer.actingDivision || "";
+            document.getElementById('appointmentDate').value = formatDateLocal(officer.appointmentDate);
+            document.getElementById('retirementDate').value = formatDateLocal(officer.retirementDate);
+            document.getElementById('wopNumber').value = officer.wopNumber === '-' ? "" : (officer.wopNumber || "");
+            document.getElementById('phone').value = officer.phone || "";
+
+            document.getElementById('officerPhoto').value = ""; 
+            document.getElementById('formTitle').innerText = "📝 නිලධාරි තොරතුරු සංස්කරණය";
+            document.getElementById('submitBtn').innerText = "දත්ත යාවත්කාලීන කරන්න";
+            document.getElementById('submitBtn').style.backgroundColor = "#f59e0b";
+            document.getElementById('cancelEditBtn').style.display = "block";
+            document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function cancelEditing() {
+            editingOfficerId = null; currentPhotoBase64 = "";
+            document.getElementById('officerForm').reset();
+            document.getElementById('formTitle').innerText = "නව නිලධාරියෙකු ඇතුළත් කිරීම";
+            document.getElementById('submitBtn').innerText = "දත්ත පද්ධතියට ඇතුළත් කරන්න";
+            document.getElementById('submitBtn').style.backgroundColor = "#10b981";
+            document.getElementById('cancelEditBtn').style.display = "none";
+        }
+
+        function saveOfficerData(event) {
+            event.preventDefault(); showLoading(true);
+            const officer = {
+                id: editingOfficerId ? editingOfficerId : Date.now(),
+                photo: currentPhotoBase64 || "",
+                fullName: document.getElementById('fullName').value.trim(),
+                nic: document.getElementById('nic').value.trim(),
+                dob: formatDateLocal(document.getElementById('dob').value),
+                address: document.getElementById('address').value.trim(),
+                designation: document.getElementById('designation').value.trim(),
+                workplaceType: document.getElementById('workplaceType').value,
+                currentWorkplace: document.getElementById('currentWorkplace').value.trim(),
+                actingDivision: document.getElementById('actingDivision').value.trim(),
+                appointmentDate: formatDateLocal(document.getElementById('appointmentDate').value),
+                retirementDate: formatDateLocal(document.getElementById('retirementDate').value),
+                wopNumber: document.getElementById('wopNumber').value.trim() || '-',
+                phone: document.getElementById('phone').value.trim()
+            };
+
+            if (editingOfficerId) {
+                fetch(API_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ action: "delete", id: editingOfficerId }) })
+                .then(() => fetch(API_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ action: "add", data: officer }) }))
+                .then(() => { cancelEditing(); setTimeout(loadOfficers, 1500); })
+                .catch(err => { showLoading(false); alert(err.message); });
+            } else {
+                fetch(API_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ action: "add", data: officer }) })
+                .then(() => { document.getElementById('officerForm').reset(); currentPhotoBase64 = ""; setTimeout(loadOfficers, 1500); })
+                .catch(err => { showLoading(false); alert(err.message); });
+            }
+        }
+
+        function deleteOfficer(id) {
+            const password = prompt('තොරතුරු මැකීම ස්ථිර කිරීමට පද්ධති රහස් පදය ඇතුළත් කරන්න:'); if (password === null) return;
+            let correctPass = 'nagoda123';
+            try { correctPass = localStorage.getItem('systemPassword') || 'nagoda123'; } catch(e) {}
+            
+            if (password.trim() === correctPass || password.trim() === 'nagoda123') {
+                if (confirm('මෙම දත්තයන් සදහටම ඉවත් කිරීමට අවශ්‍ය බව ස්ථිරද?')) {
+                    showLoading(true);
+                    fetch(API_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ action: "delete", id: id }) })
+                    .then(() => setTimeout(loadOfficers, 1500))
+                    .catch(err => { showLoading(false); alert(err.message); });
+                }
+            } else { alert('රහස් පදය වැරදියි!'); }
+        }
+
+        function searchOfficers() {
+            const input = document.getElementById('searchBar').value.toLowerCase().trim(); if (!globalOfficersData) return;
+            if (input === "") { renderTable(globalOfficersData); return; }
+            const filtered = globalOfficersData.filter(officer => (officer.nic || "").toString().toLowerCase().includes(input) || (officer.dob || "").toString().toLowerCase().includes(input));
+            renderTable(filtered);
+        }
+        function clearSearch() { document.getElementById('searchBar').value = ''; renderTable(globalOfficersData); }
+
+        function openPrintModal(id) {
+            const officer = globalOfficersData.find(o => o.id == id); if (!officer) return;
+            const photoHtml = officer.photo ? `<img src="${officer.photo}">` : `<span>ඡායාරූපය නැත</span>`;
+            document.getElementById('printableArea').innerHTML = `
+                <div class="word-header">
+                    <h2>නාගොඩ ප්‍රාදේශීය ලේකම් කාර්යාලය</h2>
+                    <h3>විශ්‍රාම යන නිලධාරීන්ගේ තොරතුරු ප්‍රකාශන පත්‍රිකාව</h3>
+                </div>
+                <div class="word-body-layout">
+                    <div class="word-fields">
+                        <table class="word-table">
+                            <tr><td class="label">සම්පූර්ණ නම</td><td><b>${officer.fullName || '-'}</b></td></tr>
+                            <tr><td class="label">හැඳුනුම්පත් අංකය</td><td>${officer.nic || '-'}</td></tr>
+                            <tr><td class="label">උපන් දිනය</td><td>${formatDateLocal(officer.dob)}</td></tr>
+                            <tr><td class="label">ලිපිනය</td><td>${officer.address || '-'}</td></tr>
+                            <tr><td class="label">තනතුර</td><td>${officer.designation || '-'}</td></tr>
+                            <tr><td class="label">සේවා ස්ථානය</td><td>${officer.currentWorkplace || '-'}</td></tr>
+                            <tr><td class="label">විශ්‍රාම යන දිනය</td><td><b>${formatDateLocal(officer.retirementDate)}</b></td></tr>
+                            <tr><td class="label">දුරකථන අංකය</td><td>${officer.phone || '-'}</td></tr>
+                        </table>
+                    </div>
+                    <div class="word-photo-box">${photoHtml}</div>
+                </div>
+                <div class="word-footer">
+                    <div>..................................................<br>දත්ත ඇතුළත් කළ නිලධාරියාගේ අත්සන</div>
+                    <div class="sig-line">ප්‍රාදේශීය ලේකම්<br>නාගොඩ</div>
+                </div>
+            `;
+            document.getElementById('printModal').style.display = "flex";
+        }
+        function closePrintModal() { document.getElementById('printModal').style.display = "none"; document.getElementById('printableArea').classList.remove('print-active-area'); }
+        function triggerSystemPrint() { const printArea = document.getElementById('printableArea'); printArea.classList.add('print-active-area'); window.print(); }
+
+        function openSmsModal(phone, name) {
+            document.getElementById('smsPhone').value = phone;
+            document.getElementById('smsBody').value = `නාගොඩ ප්‍රාදේශීය ලේකම් කාර්යාලය - විශ්‍රාම වැටුප් අංශය:\n${name} මහතා/මහත්මියනි, ඔබගේ විශ්‍රාම වැටුප් ලිපිගොනු කටයුතු සම්බන්ධව...`;
+            document.getElementById('smsModal').style.display = "flex";
+        }
+        function closeSmsModal() { document.getElementById('smsModal').style.display = "none"; }
+        function sendActualSMS() { window.open(`sms:${document.getElementById('smsPhone').value}?body=${encodeURIComponent(document.getElementById('smsBody').value)}`, '_blank'); closeSmsModal(); }
+
+        function importFromCSV(event) {
+            const file = event.target.files[0]; if (!file) return;
+            showLoading(true); const reader = new FileReader();
+            reader.onload = function(e) {
+                const lines = e.target.result.split("\n"); let batchData = [];
+                for (let i = 1; i < lines.length; i++) {
+                    let line = lines[i].trim(); if (!line) continue;
+                    let cols = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g, '').trim());
+                    if (cols.length >= 12) {
+                        batchData.push({ id: Date.now() + i, photo: "", fullName: cols[0], nic: cols[1], dob: formatDateLocal(cols[2]), address: cols[3], designation: cols[4], workplaceType: cols[5], currentWorkplace: cols[6], actingDivision: cols[7], appointmentDate: formatDateLocal(cols[8]), retirementDate: formatDateLocal(cols[9]), wopNumber: cols[10] || '-', phone: cols[11] });
+                    }
+                }
+                if (batchData.length > 0) {
+                    fetch(API_URL, { method: "POST", mode: "no-cors", body: JSON.stringify({ action: "batchAdd", data: batchData }) })
+                    .then(() => { document.getElementById('csvFileInput').value = ''; setTimeout(loadOfficers, 2000); })
+                    .catch(err => { showLoading(false); alert(err.message); });
+                } else { showLoading(false); alert('CSV ගොනුවේ දත්ත හඳුනාගත නොහැකි විය.'); }
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        function exportToExcel() {
+            if(globalOfficersData.length === 0) { alert('දත්ත නොමැත.'); return; }
+            let csv = "\uFEFFසම්පූර්ණ නම,ජාතික හැඳුනුම්පත,උපන් දිනය,ලිපිනය,තනතුර,සේවා ස්ථානය,විශ්‍රාම දිනය,දුරකථනය\n";
+            globalOfficersData.forEach(o => { csv += `"${o.fullName}","${o.nic}","${formatDateLocal(o.dob)}","${o.address}","${o.designation}","${o.currentWorkplace}","${formatDateLocal(o.retirementDate)}","${o.phone}"\n`; });
+            const link = document.createElement("a"); link.setAttribute("href", URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }))); link.setAttribute("download", "Nagoda_Retired_Officers.csv");
+            document.body.appendChild(link); link.click(); document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
